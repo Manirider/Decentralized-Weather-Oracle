@@ -1,0 +1,317 @@
+:root {
+  --clr-bg: #0b0e14;
+  --clr-surface: #141820;
+  --clr-surface-alt: #1a1f2b;
+  --clr-border: #242a38;
+  --clr-primary: #5b9cf5;
+  --clr-primary-dim: #3d7ed8;
+  --clr-accent: #9f7aea;
+  --clr-accent-dim: #7c5fc7;
+  --clr-success: #34d399;
+  --clr-warning: #fbbf24;
+  --clr-error: #f87171;
+  --clr-text: #e4e8f1;
+  --clr-text-muted: #8791a7;
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+
+  --transition-fast: 120ms ease;
+  --transition: 200ms ease;
+}
+
+body {
+  margin: 0;
+  background: var(--clr-bg);
+  color: var(--clr-text);
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    Oxygen, sans-serif;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(ellipse 80% 50% at 50% -20%,
+      rgba(91, 156, 245, 0.08),
+      transparent),
+    radial-gradient(ellipse 60% 40% at 80% 100%,
+      rgba(159, 122, 234, 0.06),
+      transparent);
+  pointer-events: none;
+}
+
+.app {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 2.5rem 1.25rem 4rem;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 2.5rem;
+}
+
+.header h1 {
+  font-size: 2.25rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  background: linear-gradient(135deg, var(--clr-primary), var(--clr-accent));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 0.25rem;
+}
+
+.subtitle {
+  color: var(--clr-text-muted);
+  font-size: 0.95rem;
+  margin-bottom: 1.25rem;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  background: var(--clr-surface);
+  border: 1px solid var(--clr-border);
+  padding: 0.4rem 0.85rem;
+  border-radius: var(--radius-md);
+  font-family: "JetBrains Mono", "Fira Code", monospace;
+  font-size: 0.82rem;
+  color: var(--clr-success);
+  transition: border-color var(--transition);
+}
+
+.badge::before {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--clr-success);
+  animation: pulse-dot 2s infinite;
+}
+
+@keyframes pulse-dot {
+
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.4;
+  }
+}
+
+.btn {
+  padding: 0.65rem 1.4rem;
+  border: none;
+  border-radius: var(--radius-md);
+  font-size: 0.92rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition);
+  letter-spacing: 0.01em;
+}
+
+.btn-connect {
+  background: linear-gradient(135deg, var(--clr-primary), var(--clr-accent));
+  color: #fff;
+  box-shadow: 0 2px 12px rgba(91, 156, 245, 0.25);
+}
+
+.btn-connect:hover {
+  box-shadow: 0 4px 20px rgba(91, 156, 245, 0.4);
+  transform: translateY(-1px);
+}
+
+.btn-request {
+  background: var(--clr-primary);
+  color: #fff;
+  box-shadow: 0 2px 10px rgba(91, 156, 245, 0.2);
+}
+
+.btn-request:hover {
+  background: var(--clr-primary-dim);
+  box-shadow: 0 4px 18px rgba(91, 156, 245, 0.35);
+  transform: translateY(-1px);
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+.weather-form {
+  display: flex;
+  gap: 0.75rem;
+  margin-bottom: 1.75rem;
+}
+
+.weather-form input {
+  flex: 1;
+  padding: 0.7rem 1rem;
+  border: 1px solid var(--clr-border);
+  border-radius: var(--radius-md);
+  background: var(--clr-surface);
+  color: var(--clr-text);
+  font-size: 0.95rem;
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.weather-form input::placeholder {
+  color: var(--clr-text-muted);
+}
+
+.weather-form input:focus {
+  outline: none;
+  border-color: var(--clr-primary);
+  box-shadow: 0 0 0 3px rgba(91, 156, 245, 0.15);
+}
+
+.error {
+  color: var(--clr-error);
+  background: rgba(248, 113, 113, 0.08);
+  border: 1px solid rgba(248, 113, 113, 0.2);
+  border-radius: var(--radius-sm);
+  padding: 0.6rem 1rem;
+  margin-bottom: 1rem;
+  text-align: center;
+  font-size: 0.88rem;
+}
+
+.pending {
+  text-align: center;
+  color: var(--clr-text-muted);
+  margin-bottom: 1.75rem;
+  font-size: 0.9rem;
+  animation: fade-in 0.3s ease;
+}
+
+.pending code {
+  color: var(--clr-primary);
+  background: rgba(91, 156, 245, 0.1);
+  padding: 0.15rem 0.4rem;
+  border-radius: 4px;
+  font-family: "JetBrains Mono", "Fira Code", monospace;
+  font-size: 0.82rem;
+}
+
+.reports-section h2 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+  padding-bottom: 0.6rem;
+  border-bottom: 1px solid var(--clr-border);
+  color: var(--clr-text);
+}
+
+.report-card {
+  background: var(--clr-surface);
+  border: 1px solid var(--clr-border);
+  border-radius: var(--radius-md);
+  padding: 1.1rem 1.35rem;
+  margin-bottom: 0.85rem;
+  transition: border-color var(--transition), box-shadow var(--transition),
+    transform var(--transition-fast);
+}
+
+.report-card:hover {
+  border-color: var(--clr-primary);
+  box-shadow: 0 4px 24px rgba(91, 156, 245, 0.08);
+  transform: translateY(-2px);
+}
+
+.report-card .city {
+  font-size: 1.05rem;
+  font-weight: 600;
+  margin-bottom: 0.15rem;
+}
+
+.report-card .temp {
+  font-size: 1.75rem;
+  font-weight: 700;
+  background: linear-gradient(135deg, var(--clr-primary), var(--clr-accent));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 0.1rem;
+}
+
+.report-card .desc {
+  text-transform: capitalize;
+  color: var(--clr-text-muted);
+  font-size: 0.92rem;
+  margin-bottom: 0.4rem;
+}
+
+.report-card .meta {
+  font-size: 0.78rem;
+  color: var(--clr-text-muted);
+  font-family: "JetBrains Mono", "Fira Code", monospace;
+  word-break: break-all;
+  line-height: 1.5;
+  opacity: 0.85;
+}
+
+.loading,
+.empty {
+  text-align: center;
+  color: var(--clr-text-muted);
+  padding: 3rem 0;
+  font-size: 0.95rem;
+}
+
+.loading::after {
+  content: "";
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  border: 2px solid var(--clr-border);
+  border-top-color: var(--clr-primary);
+  border-radius: 50%;
+  animation: spin 0.6s linear infinite;
+  vertical-align: middle;
+  margin-left: 0.5rem;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 520px) {
+  .weather-form {
+    flex-direction: column;
+  }
+
+  .header h1 {
+    font-size: 1.75rem;
+  }
+
+  .report-card .temp {
+    font-size: 1.4rem;
+  }
+}

@@ -1,0 +1,26 @@
+# dependencies
+node_modules/
+frontend/node_modules/
+
+# build artifacts
+artifacts/
+cache/
+typechain-types/
+subgraph/generated/
+subgraph/build/
+frontend/build/
+
+# environment
+.env
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# coverage
+coverage/
+coverage.json

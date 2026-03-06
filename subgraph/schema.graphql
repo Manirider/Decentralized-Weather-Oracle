@@ -1,0 +1,10 @@
+type WeatherReport @entity(immutable: true) {
+  id: ID!
+  city: String!
+  temperature: BigInt!
+  description: String!
+  timestamp: BigInt!
+  requester: Bytes!
+  blockNumber: BigInt!
+  transactionHash: Bytes!
+}

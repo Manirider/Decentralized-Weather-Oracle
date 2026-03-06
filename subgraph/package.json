@@ -1,0 +1,15 @@
+{
+  "name": "weather-oracle-subgraph",
+  "version": "1.0.0",
+  "description": "Subgraph for the Weather Oracle dApp",
+  "scripts": {
+    "codegen": "graph codegen",
+    "build": "graph build",
+    "deploy:local": "graph deploy --node http://localhost:8020 --ipfs http://localhost:5001 weather-oracle-dapp/weather-oracle",
+    "create:local": "graph create --node http://localhost:8020 weather-oracle-dapp/weather-oracle"
+  },
+  "devDependencies": {
+    "@graphprotocol/graph-cli": "^0.64.0",
+    "@graphprotocol/graph-ts": "^0.32.0"
+  }
+}
