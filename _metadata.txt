@@ -1,0 +1,8 @@
+Repository: Decentralized-Weather-Oracle
+Description: complete production-grade weather oracle dApp ....
+Topics: portfolio-project
+
+GitHub Settings Updates:
+1. Go to https://github.com/Manirider/Decentralized-Weather-Oracle/settings
+2. Update the Description field to: complete production-grade weather oracle dApp ....
+3. Add the following tags under Topics: portfolio-project
